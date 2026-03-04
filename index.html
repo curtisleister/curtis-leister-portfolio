@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curtis Leister — Payments & Fintech Leader</title>
+<meta name="description" content="Curtis Leister — Payments & Fintech Leader with 9+ years of experience driving revenue growth, transaction volume, and strategic partnerships at Visa, Varo Bank, and more.">
+<script>
+/* Prevent flash of wrong theme */
+(function(){
+  var t=localStorage.getItem('theme');
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else if(window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── Design Tokens ── */
+:root{
+  --navy:       #1A1F71;
+  --navy-lt:    #2D35A8;
+  --navy-pale:  #E4E7F5;
+  --gold:       #E9A800;
+  --gold-pale:  #FFF8E0;
+
+  --bg:         #F7F8FC;
+  --bg-card:    #FFFFFF;
+  --bg-subtle:  #EEEEF8;
+  --bg-hover:   #E4E7F5;
+
+  --border:       rgba(26,31,113,.07);
+  --border-hover: rgba(26,31,113,.2);
+
+  --text-1: #11132A;
+  --text-2: #52547A;
+  --text-3: #9496B8;
+
+  --shadow-sm: 0 1px 4px rgba(17,19,42,.06);
+  --shadow-md: 0 4px 20px rgba(17,19,42,.09), 0 1px 6px rgba(17,19,42,.04);
+  --shadow-lg: 0 12px 48px rgba(17,19,42,.11), 0 4px 16px rgba(17,19,42,.06);
+
+  --nav-bg:   rgba(247,248,252,.9);
+  --radius:   12px;
+  --radius-sm:8px;
+  --transition:.25s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --navy:       #8B9FFF;
+  --navy-lt:    #AABBFF;
+  --navy-pale:  rgba(139,159,255,.14);
+  --gold:       #FFC840;
+  --gold-pale:  rgba(255,200,64,.1);
+
+  --bg:         #0B0D1C;
+  --bg-card:    #131729;
+  --bg-subtle:  #1A1E35;
+  --bg-hover:   #20253F;
+
+  --border:       rgba(255,255,255,.06);
+  --border-hover: rgba(139,159,255,.28);
+
+  --text-1: #E8EAFF;
+  --text-2: #7880AA;
+  --text-3: #42446A;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.4), 0 1px 6px rgba(0,0,0,.2);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.25);
+
+  --nav-bg:   rgba(11,13,28,.9);
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,sans-serif;
+  color:var(--text-1);
+  background:var(--bg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--navy);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--navy-lt)}
+img{max-width:100%;display:block}
+
+/* ── Navigation ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--nav-bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transform:translateY(-100%);
+  transition:transform var(--transition);
+}
+.nav.visible{transform:translateY(0)}
+.nav-inner{
+  max-width:960px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;gap:20px;
+}
+.nav-name{font-weight:700;font-size:.9rem;color:var(--text-1);letter-spacing:.02em;white-space:nowrap}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--text-2);transition:color var(--transition)}
+.nav-links a:hover{color:var(--navy)}
+
+.theme-toggle{
+  background:var(--bg-subtle);
+  border:1px solid var(--border);
+  border-radius:100px;
+  padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+  color:var(--text-2);
+  width:34px;height:34px;
+  flex-shrink:0;
+}
+.theme-toggle:hover{background:var(--bg-hover);border-color:var(--border-hover);color:var(--navy)}
+.theme-toggle svg{width:16px;height:16px}
+[data-theme="light"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:none}
+
+/* ── Sections ── */
+.section{
+  max-width:960px;margin:0 auto;
+  padding:68px 28px;
+}
+.section-title{
+  font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:var(--navy);margin-bottom:36px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border-hover),transparent);
+}
+
+/* ── Fade-in ── */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ── Hero ── */
+.hero{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  position:relative;overflow:hidden;
+  padding:96px 28px 64px;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(26,31,113,.06) 0%,transparent 70%);
+}
+[data-theme="dark"] .hero-bg{
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(139,159,255,.07) 0%,transparent 70%);
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy));
+  background-size:200% 100%;
+  animation:gradient-slide 5s ease infinite;
+}
+@keyframes gradient-slide{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.hero-content{position:relative;z-index:1}
+.hero-name{
+  font-size:clamp(2.8rem,7vw,4rem);
+  font-weight:800;color:var(--text-1);
+  letter-spacing:-.03em;line-height:1.05;
+  margin-bottom:14px;
+}
+.hero-title{
+  font-size:clamp(1rem,2.5vw,1.15rem);
+  font-weight:400;color:var(--text-2);
+  margin-bottom:0;
+  position:relative;display:inline-block;
+}
+.hero-title::after{
+  content:'';position:absolute;
+  bottom:-6px;left:50%;transform:translateX(-50%);
+  width:36px;height:2px;
+  background:var(--gold);border-radius:2px;
+}
+.hero-location{
+  font-size:.8rem;color:var(--text-3);
+  margin-top:20px;margin-bottom:30px;
+  letter-spacing:.07em;text-transform:uppercase;font-weight:600;
+}
+.hero-contacts{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+}
+.hero-contact{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.81rem;color:var(--text-2);
+  padding:8px 18px;border-radius:100px;
+  border:1px solid var(--border);
+  background:var(--bg-card);
+  transition:all var(--transition);
+  font-weight:500;
+}
+.hero-contact:hover{
+  border-color:var(--border-hover);color:var(--navy);
+  box-shadow:var(--shadow-sm);transform:translateY(-1px);
+}
+.hero-contact svg{width:14px;height:14px;flex-shrink:0}
+
+/* ── Summary ── */
+.summary-text{
+  font-size:1rem;line-height:1.85;color:var(--text-2);
+  max-width:740px;margin-bottom:44px;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(196px,1fr));
+  gap:16px;
+}
+.stat-card{
+  background:var(--bg-card);
+  border-radius:var(--radius);
+  padding:26px 22px;text-align:center;
+  border:1px solid var(--border);
+  transition:all var(--transition);
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+  opacity:0;transition:opacity var(--transition);
+}
+.stat-card:hover{
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-hover);
+  transform:translateY(-3px);
+}
+.stat-card:hover::before{opacity:1}
+.stat-value{
+  font-size:2.1rem;font-weight:800;color:var(--navy);
+  line-height:1.1;margin-bottom:6px;letter-spacing:-.02em;
+}
+.stat-label{
+  font-size:.73rem;font-weight:600;color:var(--text-2);
+  text-transform:uppercase;letter-spacing:.07em;
+}
+.stat-context{
+  font-size:.7rem;font-weight:400;color:var(--text-3);
+  margin-top:5px;font-style:italic;
+}
+
+/* ── Company Logo (timeline) ── */
+.co-logo{
+  width:46px;height:46px;border-radius:10px;
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;position:relative;
+}
+.co-logo.compact{width:36px;height:36px;border-radius:8px}
+.co-logo img{
+  width:100%;height:100%;
+  object-fit:contain;padding:5px;
+}
+.co-logo .fb{
+  position:absolute;inset:0;
+  display:none;
+  align-items:center;justify-content:center;
+  font-weight:800;font-size:.65rem;
+  color:#fff;letter-spacing:.03em;
+}
+.co-logo.compact .fb{font-size:.58rem}
+.co-logo .fb.visa{background:#1A1F71}
+.co-logo .fb.varo{background:#8C58D0}
+
+/* ── Timeline ── */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:12px;bottom:12px;
+  width:2px;background:var(--border);border-radius:2px;
+}
+.timeline-item{position:relative;margin-bottom:24px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{
+  position:absolute;left:-36px;top:28px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--bg-card);border:2px solid var(--text-3);
+  z-index:1;transition:all var(--transition);
+}
+.timeline-item.featured .timeline-dot{
+  background:var(--gold);border-color:var(--navy);
+  width:18px;height:18px;left:-37px;
+  box-shadow:0 0 0 4px var(--navy-pale);
+}
+.timeline-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px 26px;
+  transition:all var(--transition);cursor:pointer;
+}
+.timeline-item.featured .timeline-card{
+  border-left:3px solid var(--navy);
+}
+.timeline-card:hover{
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-hover);
+}
+.timeline-card.expanded{
+  box-shadow:var(--shadow-sm);
+  border-color:var(--border-hover);
+}
+.timeline-header{display:flex;align-items:flex-start;gap:16px}
+.timeline-info{flex:1;min-width:0}
+.timeline-role{font-size:.97rem;font-weight:700;color:var(--text-1);line-height:1.3}
+.timeline-company{font-size:.87rem;font-weight:600;color:var(--navy);margin-top:3px}
+.timeline-meta{
+  display:flex;flex-wrap:wrap;gap:5px 16px;
+  margin-top:5px;font-size:.78rem;color:var(--text-3);font-weight:500;
+}
+.timeline-toggle{
+  margin-left:auto;align-self:center;
+  color:var(--text-3);transition:transform var(--transition);flex-shrink:0;
+}
+.timeline-card.expanded .timeline-toggle{transform:rotate(180deg)}
+.timeline-bullets{
+  margin-top:18px;padding-top:18px;
+  border-top:1px solid var(--border);
+  display:none;list-style:none;
+}
+.timeline-card.expanded .timeline-bullets{display:block}
+.timeline-bullets li{
+  position:relative;padding-left:18px;
+  font-size:.88rem;color:var(--text-2);line-height:1.75;
+  margin-bottom:10px;
+}
+.timeline-bullets li:last-child{margin-bottom:0}
+.timeline-bullets li::before{
+  content:'';position:absolute;left:0;top:11px;
+  width:5px;height:5px;border-radius:50%;background:var(--navy);
+}
+.timeline-bullets li.highlight{
+  background:linear-gradient(90deg,rgba(233,168,0,.07),transparent);
+  padding:12px 14px 12px 18px;
+  border-radius:8px;margin-left:-4px;
+  border-left:3px solid var(--gold);
+}
+[data-theme="dark"] .timeline-bullets li.highlight{
+  background:linear-gradient(90deg,rgba(255,200,64,.06),transparent);
+}
+.timeline-bullets li.highlight::before{top:22px;left:4px}
+.timeline-item.condensed .timeline-card{
+  padding:18px 22px;
+  background:var(--bg-subtle);
+  border-color:transparent;
+  border-left:1px solid transparent;
+}
+.timeline-item.condensed .timeline-role{font-size:.9rem}
+
+/* ── Client Logo Cloud ── */
+.logo-cloud{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:16px;
+}
+.logo-cloud-item{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px 16px;border-radius:var(--radius);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  transition:all var(--transition);
+  position:relative;cursor:default;
+}
+.logo-cloud-item:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-hover);
+}
+.client-logo-wrap{
+  width:52px;height:52px;border-radius:10px;
+  background:#fff;
+  border:1px solid rgba(0,0,0,.07);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;overflow:hidden;
+  flex-shrink:0;position:relative;
+}
+.client-logo-wrap img{
+  width:100%;height:100%;
+  object-fit:contain;padding:7px;
+}
+.client-logo-wrap .fb{
+  position:absolute;inset:0;
+  display:none;
+  align-items:center;justify-content:center;
+  font-weight:800;font-size:.9rem;
+  border-radius:10px;
+}
+.logo-cloud-item>span{
+  font-size:.77rem;font-weight:600;color:var(--text-2);text-align:center;
+}
+
+/* Client Tooltip */
+.client-tooltip{
+  position:absolute;
+  bottom:calc(100% + 14px);left:50%;
+  transform:translateX(-50%) translateY(8px);
+  width:320px;max-width:90vw;
+  background:var(--text-1);color:var(--bg-card);
+  padding:18px 20px;border-radius:var(--radius);
+  font-size:.79rem;line-height:1.6;
+  box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  z-index:50;pointer-events:none;
+}
+[data-theme="dark"] .client-tooltip{
+  background:var(--bg-hover);color:var(--text-1);
+  border:1px solid var(--border-hover);
+}
+.client-tooltip::after{
+  content:'';position:absolute;
+  top:100%;left:50%;transform:translateX(-50%);
+  border:8px solid transparent;
+  border-top-color:var(--text-1);
+}
+[data-theme="dark"] .client-tooltip::after{border-top-color:var(--bg-hover)}
+.client-tooltip strong{
+  display:block;font-weight:700;font-size:.88rem;
+  margin-bottom:8px;color:var(--gold);
+}
+.logo-cloud-item:hover .client-tooltip{
+  opacity:1;visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* ── Skills ── */
+.skills-group{margin-bottom:28px}
+.skills-group:last-child{margin-bottom:0}
+.skills-group-title{
+  font-size:.73rem;font-weight:700;
+  color:var(--text-3);text-transform:uppercase;
+  letter-spacing:.1em;margin-bottom:12px;
+}
+.skills-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{
+  padding:7px 16px;border-radius:100px;
+  background:var(--bg-subtle);font-size:.8rem;
+  font-weight:500;color:var(--text-2);
+  transition:all var(--transition);
+  border:1px solid var(--border);
+}
+.skill-tag:hover{
+  background:var(--navy-pale);color:var(--navy);
+  border-color:var(--navy-pale);
+}
+
+/* ── Education ── */
+.edu-card{
+  display:flex;align-items:center;gap:20px;
+  padding:28px;background:var(--bg-card);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  transition:all var(--transition);
+}
+.edu-card:hover{
+  border-color:var(--border-hover);
+  box-shadow:var(--shadow-sm);
+}
+.edu-logo-wrap{
+  width:56px;height:56px;
+  background:#fff;border:1px solid rgba(0,0,0,.07);
+  border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.edu-logo-wrap img{width:100%;height:100%;object-fit:contain;padding:4px}
+.edu-info h3{font-size:1rem;font-weight:700;color:var(--text-1)}
+.edu-info p{font-size:.87rem;color:var(--text-2);margin-top:3px}
+
+/* ── Footer ── */
+.footer{
+  background:var(--text-1);color:var(--text-3);
+  padding:48px 28px;text-align:center;margin-top:16px;
+}
+[data-theme="dark"] .footer{background:#06070F}
+.footer-inner{max-width:960px;margin:0 auto}
+.footer-links{
+  display:flex;flex-wrap:wrap;gap:20px;
+  justify-content:center;margin-bottom:24px;
+}
+.footer-links a{color:var(--text-3);font-size:.87rem;transition:color var(--transition)}
+.footer-links a:hover{color:var(--bg-card)}
+[data-theme="dark"] .footer-links a:hover{color:var(--text-1)}
+.footer-credit{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;font-size:.75rem;color:var(--text-3);margin-top:20px;
+}
+.footer-credit img{
+  width:18px;height:18px;border-radius:4px;
+  filter:grayscale(1) brightness(1.5);
+  transition:filter var(--transition);
+}
+.footer-credit:hover img{filter:none}
+
+/* ── Responsive ── */
+@media(max-width:680px){
+  .section{padding:48px 20px}
+  .hero{padding:72px 20px 52px}
+  .hero-name{font-size:2.4rem}
+  .nav-inner{padding:12px 20px}
+  .nav-links{gap:14px}
+  .nav-links a{font-size:.77rem}
+  .timeline{padding-left:28px}
+  .timeline-dot{left:-28px}
+  .timeline-item.featured .timeline-dot{left:-29px}
+  .timeline::before{left:5px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .logo-cloud{grid-template-columns:repeat(2,1fr);gap:12px}
+  .edu-card{flex-direction:column;text-align:center}
+  .client-tooltip{width:280px;font-size:.76rem}
+  .timeline-card{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="nav-name">Curtis Leister</span>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <!-- Moon: shown in light mode to switch to dark -->
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+      </svg>
+      <!-- Sun: shown in dark mode to switch to light -->
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-name">Curtis Leister</h1>
+    <p class="hero-title">Payments &amp; Fintech Leader</p>
+    <p class="hero-location">Denver, CO</p>
+    <div class="hero-contacts">
+      <a class="hero-contact" href="mailto:curtisleister@yahoo.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        curtisleister@yahoo.com
+      </a>
+      <a class="hero-contact" href="tel:+14096563503">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (409) 656-3503
+      </a>
+      <a class="hero-contact" href="https://www.linkedin.com/in/curtis-l-5043b01b7/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Summary -->
+<section class="section fade-in" id="summary">
+  <h2 class="section-title">Summary</h2>
+  <p class="summary-text">
+    Payments and fintech professional with 9+ years of experience spanning sales delivery, product solutions, growth partnerships, and data analytics. Proven track record of driving revenue, growing transaction volume, and optimizing business performance across issuing, merchant, and processing clients at Visa and Varo Bank. Recognized stablecoin subject-matter expert helping shape Visa's next-generation payment strategy.
+  </p>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value" data-target="9" data-suffix="+">0</div>
+      <div class="stat-label">Years in Payments &amp; Fintech</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="6" data-prefix="$" data-suffix="M">0</div>
+      <div class="stat-label">Annual Revenue Goal</div>
+      <div class="stat-context">Visa Direct Sales Delivery team</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="0.9" data-suffix="M" data-decimal="1">0</div>
+      <div class="stat-label">Incremental Transactions Driven</div>
+      <div class="stat-context">Visa Direct product solutions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="2" data-prefix="$" data-suffix="M">0</div>
+      <div class="stat-label">Revenue Vertical Optimized</div>
+      <div class="stat-context">Varo partnerships team</div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section fade-in" id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+
+    <!-- Role 1: Sales Delivery Manager -->
+    <div class="timeline-item featured fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card expanded" data-default-expanded="true">
+        <div class="timeline-header" onclick="toggleCard(this)">
+          <div class="co-logo">
+            <img src="https://www.google.com/s2/favicons?domain=visa.com&sz=128" alt="Visa"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+            <div class="fb visa">VISA</div>
+          </div>
+          <div class="timeline-info">
+            <div class="timeline-role">Sales Delivery Manager</div>
+            <div class="timeline-company">Visa</div>
+            <div class="timeline-meta">
+              <span>Nov 2025 &ndash; Present</span>
+              <span>Denver, CO</span>
+            </div>
+          </div>
+          <div class="timeline-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Own 8&ndash;10 Visa Direct merchant accounts with ~$6M annual revenue goal across prediction market, gaming, BNPL, creator payouts, and brokerage use cases</li>
+          <li>Growing transaction volume, optimizing programs, and helping clients reach incentive goals through Visa Direct fraud, authorization, and incentive expertise; cross-selling value-added services</li>
+          <li class="highlight">Serving as Stablecoin Sales Champion &mdash; leading introductory pitch calls for Visa Direct's stablecoin payouts and pay-ins pilots to North American merchants, developing deep expertise in stablecoin money movement to drive Visa's executive-level stablecoin strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Role 2: Product Solutions Manager -->
+    <div class="timeline-item featured fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card expanded" data-default-expanded="true">
+        <div class="timeline-header" onclick="toggleCard(this)">
+          <div class="co-logo">
+            <img src="https://www.google.com/s2/favicons?domain=visa.com&sz=128" alt="Visa"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+            <div class="fb visa">VISA</div>
+          </div>
+          <div class="timeline-info">
+            <div class="timeline-role">Product Solutions Manager <span style="font-weight:400;color:var(--text-3)">(Contractor)</span></div>
+            <div class="timeline-company">Visa</div>
+            <div class="timeline-meta">
+              <span>Nov 2024 &ndash; Nov 2025</span>
+              <span>Denver, CO</span>
+            </div>
+          </div>
+          <div class="timeline-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Drove 0.9M incremental ecosystem transactions through payment network knowledge, data analysis, and client solutioning with issuing, merchant, and processing clients</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Role 3: Growth Partnerships Manager -->
+    <div class="timeline-item featured fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card expanded" data-default-expanded="true">
+        <div class="timeline-header" onclick="toggleCard(this)">
+          <div class="co-logo">
+            <img src="https://www.google.com/s2/favicons?domain=varo.com&sz=128" alt="Varo"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+            <div class="fb varo">VARO</div>
+          </div>
+          <div class="timeline-info">
+            <div class="timeline-role">Growth Partnerships Manager</div>
+            <div class="timeline-company">Varo Bank</div>
+            <div class="timeline-meta">
+              <span>Mar 2022 &ndash; Oct 2024</span>
+              <span>Denver, CO</span>
+            </div>
+          </div>
+          <div class="timeline-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Optimized a $2M third-party revenue vertical cross-functionally with product, marketing, finance, and engineering</li>
+          <li>Sized, prioritized, and launched integrated partner placements; conducted user retention and churn impact tests</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Role 4: Business Optimization Analyst (condensed) -->
+    <div class="timeline-item condensed fade-in">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header" onclick="toggleCard(this)">
+          <div class="co-logo compact">
+            <img src="https://www.google.com/s2/favicons?domain=visa.com&sz=128" alt="Visa"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+            <div class="fb visa">VISA</div>
+          </div>
+          <div class="timeline-info">
+            <div class="timeline-role">Business Optimization Analyst &rarr; Senior Analyst</div>
+            <div class="timeline-company">Visa</div>
+            <div class="timeline-meta">
+              <span>Jun 2016 &ndash; Feb 2022</span>
+              <span>Denver, CO</span>
+            </div>
+          </div>
+          <div class="timeline-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Data visualization and analytics supporting Visa Direct growth strategy and executive stakeholders</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Clients & Partners -->
+<section class="section fade-in" id="clients">
+  <h2 class="section-title">Key Clients &amp; Partners</h2>
+  <div class="logo-cloud">
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=kalshi.com&sz=128" alt="Kalshi"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#4DE4B2;color:#0A0B09">K</div>
+      </div>
+      <span>Kalshi</span>
+      <div class="client-tooltip">
+        <strong>Kalshi</strong>
+        Supported Kalshi's rapid growth from a nascent Visa Direct program to 1-2M monthly transactions as the CFTC-regulated prediction market became a Top 20 merchant on the platform. Drove fraud mitigation and authorization rate optimization strategies during the company's processor transition while managing increased visibility and strategic importance internally at Visa.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=klarna.com&sz=128" alt="Klarna"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#FFB3C7;color:#0A0B09">K</div>
+      </div>
+      <span>Klarna</span>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=robinhood.com&sz=128" alt="Robinhood"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#00C805;color:#fff">R</div>
+      </div>
+      <span>Robinhood</span>
+      <div class="client-tooltip">
+        <strong>Robinhood (NASDAQ: HOOD)</strong>
+        Identified and resolved a critical recurring payment bug in the brokerage platform's merchant-initiated transaction flow by conducting hands-on product testing with personal accounts and building a comprehensive technical analysis deck. Drove prioritization of the fix by quantifying 150K annual lost transactions, delivering a solution that improved both Visa Direct revenue and customer funding experiences for Robinhood users.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=webull.com&sz=128" alt="WeBull"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#1942E0;color:#fff">W</div>
+      </div>
+      <span>WeBull</span>
+      <div class="client-tooltip">
+        <strong>WeBull (NYSE: BULL)</strong>
+        Identified a critical MCC (merchant category code) misalignment impacting WeBull's authorization performance and delivered a data-driven case for migration that achieved immediate results. Led the optimization initiative that improved their authorization rate by 140 basis points and saved 50,000 approved transactions annually.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=wellsfargo.com&sz=128" alt="Wells Fargo"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#D71E28;color:#fff">WF</div>
+      </div>
+      <span>Wells Fargo</span>
+      <div class="client-tooltip">
+        <strong>Wells Fargo (NYSE: WFC)</strong>
+        Highlighted the national bank as a high-performing issuer on cross-border Visa Direct account funding transactions from U.S. cardholders to EU merchants. Leveraged client insights on risk decisioning tools and fraud prevention strategies to develop an optimization playbook that internal teams successfully pitched to other major issuers, improving international payment flows to merchants like Revolut.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=current.com&sz=128" alt="Current"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#222222;color:#fff">C</div>
+      </div>
+      <span>Current</span>
+      <div class="client-tooltip">
+        <strong>Current Financial</strong>
+        Established a strategic partnership with Current by leading their compliance with Visa Direct's partial authorization mandate, resulting in approximately 100K incremental annual transactions. Proactively delivered performance analytics and enablement support that grew the relationship from non-existent to a valued partnership for both organizations.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=aven.com&sz=128" alt="Aven"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#1a1a1a;color:#fff">A</div>
+      </div>
+      <span>Aven</span>
+      <div class="client-tooltip">
+        <strong>Aven</strong>
+        Negotiated with the fintech HELOC provider to enable card-funded account transfers while establishing risk guardrails that protected both parties. Achieved new payment volume on Visa Direct's funds transfer platform while allowing Aven to maintain blocks on high-risk use cases like cryptocurrency funding.
+      </div>
+    </div>
+
+    <div class="logo-cloud-item">
+      <div class="client-logo-wrap">
+        <img src="https://www.google.com/s2/favicons?domain=deluxe.com&sz=128" alt="Deluxe Corporation"
+             onerror="this.style.display='none';this.parentElement.querySelector('.fb').style.display='flex'">
+        <div class="fb" style="background:#C8102E;color:#fff">D</div>
+      </div>
+      <span>Deluxe Corporation</span>
+      <div class="client-tooltip">
+        <strong>First American Payment Systems (NYSE: DLX)</strong>
+        Led the launch of a merchant disbursement program on Visa Direct rails for the payment processor subsidiary of Deluxe Corporation, enabling faster payout capabilities for their merchant clients' end users. Streamlined operational overhead through MCC optimization and merchant identifier simplification while securing over $100K in client incentives to accelerate program growth and expand their disbursement offerings.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section fade-in" id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-group">
+    <h3 class="skills-group-title">Domains</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Payment Systems</span>
+      <span class="skill-tag">Visa Direct</span>
+      <span class="skill-tag">Stablecoin Payments</span>
+      <span class="skill-tag">Data Analysis</span>
+      <span class="skill-tag">Sales Delivery</span>
+      <span class="skill-tag">Client Solutioning</span>
+      <span class="skill-tag">Growth Partnerships</span>
+      <span class="skill-tag">Revenue Optimization</span>
+      <span class="skill-tag">Fintech</span>
+      <span class="skill-tag">BNPL</span>
+      <span class="skill-tag">Transaction Processing</span>
+      <span class="skill-tag">Cross-functional Leadership</span>
+      <span class="skill-tag">Payment Partnerships</span>
+      <span class="skill-tag">Client Negotiation</span>
+      <span class="skill-tag">Fraud Optimization</span>
+      <span class="skill-tag">Money Movement</span>
+    </div>
+  </div>
+  <div class="skills-group">
+    <h3 class="skills-group-title">Tools</h3>
+    <div class="skills-tags">
+      <span class="skill-tag">Tableau</span>
+      <span class="skill-tag">Excel</span>
+      <span class="skill-tag">RStudio</span>
+      <span class="skill-tag">Jira</span>
+      <span class="skill-tag">Salesforce</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">PowerPoint</span>
+      <span class="skill-tag">Google Workspace</span>
+      <span class="skill-tag">AI Prompting</span>
+      <span class="skill-tag">Claude Code</span>
+      <span class="skill-tag">MS Copilot</span>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="section fade-in" id="education">
+  <h2 class="section-title">Education</h2>
+  <div class="edu-card">
+    <div class="edu-logo-wrap">
+      <img src="https://www.google.com/s2/favicons?domain=utexas.edu&sz=128" alt="UT Austin"
+           onerror="this.style.display='none'">
+    </div>
+    <div class="edu-info">
+      <h3>The University of Texas at Austin</h3>
+      <p>Bachelor of Business Administration &mdash; Management Information Systems</p>
+      <p>Class of 2016</p>
+    </div>
+  </div>
+</section>
+
+<!-- Interests -->
+<section class="section fade-in" id="interests">
+  <h2 class="section-title">Interests</h2>
+  <div class="skills-tags">
+    <span class="skill-tag">Reading</span>
+    <span class="skill-tag">Investing</span>
+    <span class="skill-tag">Golf</span>
+    <span class="skill-tag">Gravel Biking</span>
+    <span class="skill-tag">Skiing</span>
+    <span class="skill-tag">Traveling</span>
+    <span class="skill-tag">Fantasy Baseball</span>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="mailto:curtisleister@yahoo.com">curtisleister@yahoo.com</a>
+      <a href="tel:+14096563503">(409) 656-3503</a>
+      <a href="https://www.linkedin.com/in/curtis-l-5043b01b7/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="footer-credit">
+      Built with
+      <img src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" alt="Anthropic" onerror="this.style.display='none'">
+      Claude Code
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Theme Toggle ──
+(function(){
+  var html = document.documentElement;
+  var btn  = document.getElementById('themeToggle');
+  btn.addEventListener('click', function(){
+    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+})();
+
+// ── Navigation Show/Hide ──
+(function(){
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('visible', window.scrollY > 280);
+  }, {passive:true});
+})();
+
+// ── Scroll Fade-In ──
+(function(){
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-in').forEach(function(el){ observer.observe(el); });
+})();
+
+// ── Counter Animation ──
+(function(){
+  var counters = document.querySelectorAll('.stat-value[data-target]');
+  var animated = false;
+
+  function animateCounters(){
+    if(animated) return;
+    animated = true;
+    counters.forEach(function(counter){
+      var target   = parseFloat(counter.dataset.target);
+      var prefix   = counter.dataset.prefix || '';
+      var suffix   = counter.dataset.suffix || '';
+      var decimal  = parseInt(counter.dataset.decimal) || 0;
+      var duration = 1600;
+      var start    = performance.now();
+
+      (function tick(now){
+        var elapsed  = now - start;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased    = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = prefix + (target * eased).toFixed(decimal) + suffix;
+        if(progress < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ if(entry.isIntersecting) animateCounters(); });
+  }, {threshold:0.3});
+  var grid = document.querySelector('.stats-grid');
+  if(grid) observer.observe(grid);
+})();
+
+// ── Expandable Timeline Cards ──
+function toggleCard(headerEl){
+  headerEl.closest('.timeline-card').classList.toggle('expanded');
+}
+
+// ── Smooth scroll for nav links ──
+document.querySelectorAll('.nav-links a').forEach(function(link){
+  link.addEventListener('click', function(e){
+    e.preventDefault();
+    var target = document.querySelector(link.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+</body>
+</html>
