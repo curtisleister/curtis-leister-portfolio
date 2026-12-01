@@ -23,7 +23,7 @@ export function Logo({ name, domain, color = "#1a1a1a", className }: LogoProps) 
 
   if (failed) {
     return (
-      <span aria-hidden className={cx(base, "text-body-semibold text-white", className)} style={{ background: color }}>
+      <span aria-hidden className={cx(base, "text-body-semibold text-text-white", className)} style={{ background: color }}>
         {name.charAt(0)}
       </span>
     );

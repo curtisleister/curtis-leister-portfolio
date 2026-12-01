@@ -12,7 +12,7 @@ export const profile = {
 };
 
 export const summary =
-  "Payments and fintech professional with 9+ years of experience spanning sales delivery, product solutions, growth partnerships, and data analytics. Proven track record of driving revenue, growing transaction volume, and optimizing business performance across issuing, merchant, and processing clients at Visa and Varo Bank. Recognized stablecoin subject-matter expert helping shape Visa's next-generation payment strategy.";
+  "Payments and fintech professional with 10+ years of experience spanning sales delivery, product solutions, growth partnerships, and data analytics. Proven track record of driving revenue, growing transaction volume, and optimizing business performance across issuing, merchant, and processing clients at Visa and Varo Bank. Recognized stablecoin subject-matter expert helping shape Visa's next-generation payment strategy.";
 
 export type StatIcon = "calendar" | "revenue" | "transactions" | "growth";
 
@@ -72,7 +72,7 @@ export const roles: Role[] = [
     id: "growth-partnerships",
     title: "Growth Partnerships Manager",
     company: "Varo Bank",
-    domain: "varo.com",
+    domain: "varomoney.com",
     color: "#7B4BFF",
     dates: "Mar 2022 – Oct 2024",
     location: "Denver, CO",
