@@ -1,0 +1,104 @@
+---
+import "@fontsource-variable/inter";
+import "@/styles/globals.css";
+import { Avatar } from "@/components/base/avatar/avatar";
+import { Chip } from "@/components/base/badges/chip";
+import { Experience } from "@/components/site/experience";
+import { Logo } from "@/components/site/logo";
+import { Clients } from "@/components/site/clients";
+import { SiteNav } from "@/components/site/site-nav";
+import { SummaryStats } from "@/components/site/summary-stats";
+import { profile, summary, stats, roles, clients, skills, education, interests } from "@/data/content";
+
+const section = "flex scroll-mt-20 flex-col gap-5";
+const contactLink =
+  "rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-border-focus-ring";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name} — {profile.title}</title>
+    <meta name="description" content={summary} />
+    <script is:inline>
+      // Apply the visitor's saved theme before first paint (BoardUI's ThemeToggle key).
+      try {
+        if (localStorage.getItem("boardui:theme") === "dark") document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
+  </head>
+  <body id="top" class="bg-background-primary-default font-sans text-text-primary antialiased">
+    <SiteNav client:load name={profile.name} initials={profile.initials} />
+
+    <main class="mx-auto flex max-w-4xl flex-col gap-14 px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-16">
+      <header class="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <Avatar color="blue" initials={profile.initials} className="size-20 text-title-1-semibold" />
+        <div class="flex flex-col gap-3">
+          <div>
+            <h1 class="text-display-4-semibold">{profile.name}</h1>
+            <p class="text-title-3-medium text-text-secondary">{profile.title} · {profile.location}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a class={contactLink} href={`mailto:${profile.email}`}><Chip variant="subtle" color="soft">{profile.email}</Chip></a>
+            <a class={contactLink} href={profile.phoneHref}><Chip variant="subtle" color="soft">{profile.phone}</Chip></a>
+            <a class={contactLink} href={profile.linkedin} target="_blank" rel="noopener"><Chip variant="subtle" color="blue">LinkedIn</Chip></a>
+          </div>
+        </div>
+      </header>
+
+      <section class={section} id="summary">
+        <h2 class="text-title-2-semibold">Summary</h2>
+        <p class="text-body-regular text-text-secondary">{summary}</p>
+        <SummaryStats stats={stats} />
+      </section>
+
+      <section class={section} id="experience">
+        <h2 class="text-title-2-semibold">Experience</h2>
+        <Experience client:load roles={roles} />
+      </section>
+
+      <section class={section} id="clients">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-title-2-semibold">Key Clients &amp; Partners</h2>
+          <p class="text-body-2-regular text-text-tertiary">Select a client to see the work.</p>
+        </div>
+        <Clients client:load clients={clients} />
+      </section>
+
+      <section class={section} id="skills">
+        <h2 class="text-title-2-semibold">Skills</h2>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-body-2-semibold text-text-tertiary uppercase">Domains</h3>
+          <div class="flex flex-wrap gap-2">{skills.domains.map((s) => <Chip variant="subtle" color="blue">{s}</Chip>)}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-body-2-semibold text-text-tertiary uppercase">Tools</h3>
+          <div class="flex flex-wrap gap-2">{skills.tools.map((s) => <Chip variant="subtle" color="purple">{s}</Chip>)}</div>
+        </div>
+      </section>
+
+      <section class={section} id="education">
+        <h2 class="text-title-2-semibold">Education</h2>
+        <div class="flex items-center gap-4 rounded-2xl bg-background-secondary-default p-4">
+          <Logo client:visible name="UT Austin" domain={education.domain} color="#BF5700" className="size-12" />
+          <div>
+            <p class="text-headline-semibold">{education.school}</p>
+            <p class="text-body-2-regular text-text-secondary">{education.degree}</p>
+            <p class="text-body-2-regular text-text-tertiary">{education.year}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class={section} id="interests">
+        <h2 class="text-title-2-semibold">Interests</h2>
+        <div class="flex flex-wrap gap-2">{interests.map((s) => <Chip variant="subtle" color="soft">{s}</Chip>)}</div>
+      </section>
+
+      <footer class="border-t border-border-button-default pt-6 text-body-2-regular text-text-tertiary">
+        Built with Astro, BoardUI and Claude Code.
+      </footer>
+    </main>
+  </body>
+</html>
