@@ -2,6 +2,7 @@
 
 export const profile = {
   name: "Curtis Leister",
+  initials: "CL",
   title: "Payments & Fintech Leader",
   location: "Denver, CO",
   email: "curtisleister@yahoo.com",
@@ -13,11 +14,14 @@ export const profile = {
 export const summary =
   "Payments and fintech professional with 9+ years of experience spanning sales delivery, product solutions, growth partnerships, and data analytics. Proven track record of driving revenue, growing transaction volume, and optimizing business performance across issuing, merchant, and processing clients at Visa and Varo Bank. Recognized stablecoin subject-matter expert helping shape Visa's next-generation payment strategy.";
 
-export const stats = [
-  { value: "10+", label: "Years in Payments & Fintech" },
-  { value: "$6M", label: "Annual Revenue Goal", context: "Visa Direct Sales Delivery team" },
-  { value: "2M+", label: "Incremental Transactions Driven", context: "Visa Direct Product and Sales Delivery" },
-  { value: "$2M", label: "Revenue Vertical Optimized", context: "Varo partnerships team" },
+export type StatIcon = "calendar" | "revenue" | "transactions" | "growth";
+
+/** Summary stat cards. `tag` is the short label shown in each card's chip. */
+export const stats: { value: string; label: string; tag: string; icon: StatIcon }[] = [
+  { value: "10+", label: "Years in Payments & Fintech", tag: "Since 2016", icon: "calendar" },
+  { value: "$6M", label: "Annual Revenue Goal", tag: "Visa Direct", icon: "revenue" },
+  { value: "2M+", label: "Incremental Transactions Driven", tag: "Visa Direct", icon: "transactions" },
+  { value: "$2M", label: "Revenue Vertical Optimized", tag: "Varo Bank", icon: "growth" },
 ];
 
 export type Role = {
