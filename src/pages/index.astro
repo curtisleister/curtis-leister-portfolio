@@ -1,0 +1,101 @@
+---
+import "@fontsource-variable/inter";
+import "@/styles/globals.css";
+import { Experience } from "@/components/site/experience";
+import { Clients } from "@/components/site/clients";
+import { profile, summary, stats, roles, clients, skills, education, interests } from "@/data/content";
+
+const chip = "rounded-full border border-border-button-default bg-background-full px-3 py-1 text-body-2-medium text-text-secondary";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name} — {profile.title}</title>
+    <meta name="description" content={summary} />
+    <script is:inline>
+      // Follow the visitor's light/dark setting.
+      const m = window.matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => document.documentElement.classList.toggle("dark", m.matches);
+      apply();
+      m.addEventListener("change", apply);
+    </script>
+  </head>
+  <body class="bg-background-secondary-default font-sans text-text-primary antialiased">
+    <main class="mx-auto flex max-w-4xl flex-col gap-14 px-4 py-12 sm:px-6 sm:py-16">
+      <header class="flex flex-col gap-4">
+        <div>
+          <h1 class="text-display-4-semibold sm:text-display-3-semibold">{profile.name}</h1>
+          <p class="text-title-3-medium text-text-secondary">{profile.title} · {profile.location}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a class={chip} href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a class={chip} href={profile.phoneHref}>{profile.phone}</a>
+          <a class={chip} href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </header>
+
+      <section class="flex flex-col gap-5" id="summary">
+        <h2 class="text-title-2-semibold">Summary</h2>
+        <p class="text-body-regular text-text-secondary">{summary}</p>
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {stats.map((s) => (
+            <div class="flex flex-col gap-1 rounded-2xl border border-border-button-default bg-background-full p-4 shadow-xs">
+              <span class="text-title-1-semibold">{s.value}</span>
+              <span class="text-body-2-medium text-text-primary">{s.label}</span>
+              {s.context && <span class="text-caption-1-regular text-text-tertiary">{s.context}</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" id="experience">
+        <h2 class="text-title-2-semibold">Experience</h2>
+        <Experience client:load roles={roles} />
+      </section>
+
+      <section class="flex flex-col gap-5" id="clients">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-title-2-semibold">Key Clients &amp; Partners</h2>
+          <p class="text-body-2-regular text-text-tertiary">Select a client to see the work.</p>
+        </div>
+        <Clients client:load clients={clients} />
+      </section>
+
+      <section class="flex flex-col gap-5" id="skills">
+        <h2 class="text-title-2-semibold">Skills</h2>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-body-2-semibold text-text-tertiary uppercase">Domains</h3>
+          <div class="flex flex-wrap gap-2">{skills.domains.map((s) => <span class={chip}>{s}</span>)}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-body-2-semibold text-text-tertiary uppercase">Tools</h3>
+          <div class="flex flex-wrap gap-2">{skills.tools.map((s) => <span class={chip}>{s}</span>)}</div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" id="education">
+        <h2 class="text-title-2-semibold">Education</h2>
+        <div class="flex items-center gap-4 rounded-2xl border border-border-button-default bg-background-full p-4 shadow-xs">
+          <img src={`https://www.google.com/s2/favicons?domain=${education.domain}&sz=128`} alt="" class="size-10" />
+          <div>
+            <p class="text-headline-semibold">{education.school}</p>
+            <p class="text-body-2-regular text-text-secondary">{education.degree}</p>
+            <p class="text-body-2-regular text-text-tertiary">{education.year}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" id="interests">
+        <h2 class="text-title-2-semibold">Interests</h2>
+        <div class="flex flex-wrap gap-2">{interests.map((s) => <span class={chip}>{s}</span>)}</div>
+      </section>
+
+      <footer class="border-t border-border-button-default pt-6 text-body-2-regular text-text-tertiary">
+        Built with Astro, BoardUI and Claude Code.
+      </footer>
+    </main>
+  </body>
+</html>
